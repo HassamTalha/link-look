@@ -40,7 +40,7 @@ Nothing, until you press the button. Then only the tab you are on. It asks for `
 not for access to all websites, so the browser shows no warning when you install it.
 
 It loads your page, your home page, `robots.txt` and the pictures they name, without your cookies. There is no
-server behind it, no tracking, and nothing is stored.
+server behind it, no tracking, and nothing is stored. [Privacy](PRIVACY.md)
 
 ## Good to know
 
