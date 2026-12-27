@@ -1,0 +1,298 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #1b1d21);
+  --ink: light-dark(#17191d, #eceef1);
+  --soft: light-dark(#5b616b, #a5abb5);
+  --line: light-dark(#dcdfe4, #363a41);
+  --wash: light-dark(#f3f4f6, #25282d);
+  --mark: light-dark(#d8341a, #ff7a5f);
+  --good: light-dark(#17734a, #5fcf9a);
+  --link: light-dark(#1a0dab, #99c3ff);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  width: 420px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.unseen {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+header {
+  padding: 18px 20px 16px;
+}
+
+h1 {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1[data-state='fix'] {
+  color: var(--mark);
+}
+
+h1[data-state='good'] {
+  color: var(--good);
+}
+
+#address {
+  margin-top: 4px;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+section,
+footer {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* In Google */
+
+.google-site {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.google-site span span {
+  display: block;
+}
+
+.google-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: #5b616b;
+}
+
+.google-icon :is(img, svg) {
+  width: 18px;
+  height: 18px;
+}
+
+#google-address {
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.google-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+#google-headline {
+  color: var(--link);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+#google-text {
+  margin-top: 4px;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+#google-headline,
+#google-text,
+#card-headline,
+#card-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.google-picture {
+  width: 92px;
+  height: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.google-picture:empty {
+  display: none;
+}
+
+.google-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The shared card. The dimmed sides are what a square preview throws away. */
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.proof {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  background: var(--wash);
+  color: var(--soft);
+  overflow: hidden;
+}
+
+.proof img {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+}
+
+.kept {
+  position: absolute;
+  box-shadow: 0 0 0 400px rgb(10 12 16 / 0.58);
+}
+
+.kept i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: solid #fff;
+  border-width: 0;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.7));
+}
+
+.kept i:nth-child(1) { inset: 6px auto auto 6px; border-top-width: 3px; border-left-width: 3px; }
+.kept i:nth-child(2) { inset: 6px 6px auto auto; border-top-width: 3px; border-right-width: 3px; }
+.kept i:nth-child(3) { inset: auto auto 6px 6px; border-bottom-width: 3px; border-left-width: 3px; }
+.kept i:nth-child(4) { inset: auto 6px 6px auto; border-bottom-width: 3px; border-right-width: 3px; }
+
+.card-text {
+  padding: 11px 14px 13px;
+  background: var(--wash);
+}
+
+#card-headline {
+  font-weight: 650;
+}
+
+#card-text,
+#card-site,
+.legend {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.legend {
+  margin-top: 10px;
+}
+
+/* What to change */
+
+#findings {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+#findings h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+#findings .fix h3 {
+  color: var(--mark);
+}
+
+#findings p {
+  margin-top: 2px;
+  color: var(--soft);
+}
+
+.code {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 8px;
+  background: var(--wash);
+}
+
+code {
+  padding: 4px 0;
+  font: 12px/1.5 ui-monospace, monospace;
+}
+
+button {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--soft);
+}
+
+button:active {
+  background: var(--wash);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+footer button {
+  flex: none;
+  padding: 8px 14px;
+}
+
+footer p {
+  color: var(--soft);
+  font-size: 12px;
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Link Look</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <main aria-busy="true">
+      <header>
+        <h1 id="verdict">Looking…</h1>
+        <p id="address"></p>
+      </header>
+
+      <div id="result" hidden>
+        <section aria-labelledby="google-title">
+          <h2 id="google-title">In Google</h2>
+          <div class="google">
+            <div class="google-site">
+              <span class="google-icon" id="google-icon"></span>
+              <span>
+                <span id="google-name"></span>
+                <span id="google-address"></span>
+              </span>
+            </div>
+            <div class="google-body">
+              <div>
+                <p id="google-headline"></p>
+                <p id="google-text"></p>
+              </div>
+              <div class="google-picture" id="google-picture"></div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="share-title">
+          <h2 id="share-title">When someone shares it</h2>
+          <div class="card">
+            <div class="proof" id="proof"></div>
+            <div class="card-text">
+              <p id="card-headline"></p>
+              <p id="card-text"></p>
+              <p id="card-site"></p>
+            </div>
+          </div>
+          <p class="legend" id="legend"></p>
+        </section>
+
+        <section aria-labelledby="todo-title" id="todo">
+          <h2 id="todo-title">What to change</h2>
+          <ul id="findings"></ul>
+        </section>
+
+        <footer>
+          <button type="button" id="copy">Copy report</button>
+          <p>Previews are close, not exact. Google and each app decide for themselves.</p>
+        </footer>
+      </div>
+    </main>
+    <p id="said" role="status" class="unseen"></p>
+  </body>
+</html>
